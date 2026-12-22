@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مركز الأخوين للأبواب — AL-AKHAWAIN CENTER</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#0b0d10',
+            charcoal: '#13161c',
+            panel: '#1a1e26',
+            gold: '#d4af37',
+            goldLight: '#ebd075',
+            goldDark: '#9e7f1c',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      background-color: #0b0d10;
+      color: #f3f4f6;
+      font-family: 'Cairo', 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+    .luxury-bg {
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(212, 175, 55, 0.12), transparent 38%),
+        radial-gradient(circle at 88% 15%, rgba(148, 163, 184, 0.08), transparent 42%),
+        linear-gradient(to bottom, #0b0d10, #11141a 50%, #0b0d10);
+    }
+    .door-card, .color-hub-card {
+      background: linear-gradient(180deg, #1b1f28 0%, #13161c 100%);
+      border: 1px solid rgba(212, 175, 55, 0.18);
+      transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .door-card:hover, .color-hub-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 175, 55, 0.55);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(212, 175, 55, 0.15);
+    }
+    .door-image-wrapper img { transition: transform 0.4s ease; }
+    .door-card:hover .door-image-wrapper img { transform: scale(1.03); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    @keyframes modalPop {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal { animation: modalPop 0.22s ease-out forwards; }
+  </style>
+</head>
+<body class="luxury-bg min-h-screen flex flex-col">
+
+  <!-- ==================== الشريط العلوي ==================== -->
+  <header class="border-b border-amber-400/20 bg-obsidian/95 shadow-lg shadow-black/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden border border-amber-400/45 bg-charcoal shrink-0 flex items-center justify-center">
+            <img
+              id="companyLogoImg"
+              src="logo.jpeg"
+              alt="شعار مركز الأخوين للأبواب"
+              class="w-full h-full object-cover"
+              onerror="tryNextLogo(this)"
+            />
+            <div id="logoFallbackSvg" class="hidden w-full h-full flex flex-col items-center justify-center bg-gradient-to-br from-[#232730] to-[#0f1116] p-1">
+              <span class="text-[10px] font-black text-amber-300 leading-none">الأخوين</span>
+            </div>
+          </div>
+
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <h1 class="text-lg sm:text-2xl font-black tracking-tight text-white">مركز الأخوين للأبواب</h1>
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400/15 text-amber-300 border border-amber-400/35">كتالوج رقمي</span>
+            </div>
+            <p class="text-[11px] font-semibold tracking-widest text-amber-400/90 uppercase" dir="ltr" style="text-align: right;">AL-AKHAWAIN CENTER</p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2 justify-end">
+          <button
+            id="homeColorsBtn"
+            type="button"
+            class="hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white/5 hover:bg-white/10 text-gray-100 border border-white/15 transition cursor-pointer"
+          >
+            <span>← كل الألوان</span>
+          </button>
+          <span id="adminStatusPill" class="hidden inline-flex items-center gap-1.5 px-3 py-1 rounded-xl text-xs font-extrabold bg-emerald-500/15 text-emerald-300 border border-emerald-400/35">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span>وضع الإدارة</span>
+          </span>
+          <button
+            id="adminLockBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-3.5 py-2 rounded-xl text-xs font-extrabold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-400/40 transition cursor-pointer"
+          >
+            <span id="adminLockBtnText">دخول الإدارة</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- أرقام التواصل -->
+      <div class="mt-2.5 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <span class="text-gray-400 font-bold">التواصل والطلب:</span>
+        <div class="flex flex-wrap items-center gap-1.5" dir="ltr">
+          <div class="flex items-center rounded-lg bg-charcoal border border-white/10 overflow-hidden">
+            <a href="tel:07731985818" class="px-2 py-1 font-bold text-gray-100 hover:text-amber-300">07731985818</a>
+            <a href="https://wa.me/9647731985818" target="_blank" rel="noopener noreferrer" class="px-1.5 py-1 bg-emerald-500/20 text-emerald-300 font-bold">WA</a>
+          </div>
+          <div class="flex items-center rounded-lg bg-charcoal border border-white/10 overflow-hidden">
+            <a href="tel:07703050590" class="px-2 py-1 font-bold text-gray-100 hover:text-amber-300">07703050590</a>
+            <a href="https://wa.me/9647703050590" target="_blank" rel="noopener noreferrer" class="px-1.5 py-1 bg-emerald-500/20 text-emerald-300 font-bold">WA</a>
+          </div>
+          <div class="flex items-center rounded-lg bg-charcoal border border-white/10 overflow-hidden">
+            <a href="tel:07728422515" class="px-2 py-1 font-bold text-gray-100 hover:text-amber-300">07728422515</a>
+            <a href="https://wa.me/9647728422515" target="_blank" rel="noopener noreferrer" class="px-1.5 py-1 bg-emerald-500/20 text-emerald-300 font-bold">WA</a>
+          </div>
+          <div class="flex items-center rounded-lg bg-charcoal border border-white/10 overflow-hidden">
+            <a href="tel:07808469600" class="px-2 py-1 font-bold text-gray-100 hover:text-amber-300">07808469600</a>
+            <a href="https://wa.me/9647808469600" target="_blank" rel="noopener noreferrer" class="px-1.5 py-1 bg-emerald-500/20 text-emerald-300 font-bold">WA</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== لوحة الإدارة ==================== -->
+  <section id="adminPanel" class="hidden max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-5">
+    <div class="rounded-3xl bg-panel border-2 border-amber-400/40 p-5 shadow-2xl space-y-4">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
+        <div>
+          <h2 class="text-lg font-black text-amber-300">لوحة التحكم والإدارة</h2>
+          <p class="text-xs text-gray-400">إضافة، تعديل، تبديل التوفر، وتصدير JSON.</p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="exportJsonBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-extrabold bg-amber-400 hover:bg-amber-300 text-obsidian cursor-pointer">تصدير data.json</button>
+          <button id="copyJsonBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-white/5 hover:bg-white/10 text-amber-200 border border-amber-400/30 cursor-pointer">نسخ JSON</button>
+          <button id="resetDataBtn" type="button" class="px-3 py-2 rounded-xl text-xs font-bold bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-400/30 cursor-pointer">استعادة الافتراضي</button>
+        </div>
+      </div>
+
+      <form id="addDoorForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-3 items-end">
+        <div>
+          <label for="newCodeInput" class="block text-xs font-bold text-gray-300 mb-1">رقم الكود *</label>
+          <input id="newCodeInput" type="text" required placeholder="140" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label for="newColorSelect" class="block text-xs font-bold text-gray-300 mb-1">اللون *</label>
+          <select id="newColorSelect" class="color-select w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-sm text-white"></select>
+        </div>
+        <div>
+          <label for="newAvailSelect" class="block text-xs font-bold text-gray-300 mb-1">التوفر *</label>
+          <select id="newAvailSelect" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-sm text-white">
+            <option value="true">متوفر</option>
+            <option value="false">غير متوفر</option>
+          </select>
+        </div>
+        <div>
+          <label for="newImageInput" class="block text-xs font-bold text-gray-300 mb-1">اسم ملف الصورة</label>
+          <input id="newImageInput" type="text" placeholder="140-grey.jpeg" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label for="newNoteInput" class="block text-xs font-bold text-gray-300 mb-1">ملاحظات</label>
+          <input id="newNoteInput" type="text" placeholder="نقشة جديدة..." class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-sm text-white" />
+        </div>
+        <button type="submit" class="w-full rounded-xl bg-amber-400 hover:bg-amber-300 text-obsidian font-black text-sm py-2 px-4 cursor-pointer">+ إضافة موديل</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== صفحة اختيار الألوان (الرئيسية) ==================== -->
+  <section id="colorHubSection" class="max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-6 pb-14 flex-1">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-5">
+      <div>
+        <h2 class="text-xl sm:text-2xl font-black text-white">اختر لون الباب لعرض نقشاته</h2>
+        <p class="text-xs sm:text-sm text-gray-400 mt-0.5">اضغط على أي لون لفتح صفحته الخاصة مع موديلاته وحالة التوفر.</p>
+      </div>
+      <div id="hubTotals" class="text-xs sm:text-sm text-gray-400"></div>
+    </div>
+
+    <div id="colorHubGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5"></div>
+  </section>
+
+  <!-- ==================== صفحة نقشات اللون المختار ==================== -->
+  <section id="colorPageSection" class="hidden max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 pt-5 pb-14 flex-1">
+    <div class="rounded-2xl bg-panel/90 border border-white/10 p-4 space-y-3 shadow-xl">
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-white/10">
+        <div class="flex items-center gap-3">
+          <span id="selectedColorSwatch" class="w-6 h-6 rounded-full border border-white/30"></span>
+          <div>
+            <h2 id="selectedColorTitle" class="text-lg sm:text-xl font-black text-white"></h2>
+            <p id="selectedColorSub" class="text-xs text-gray-400"></p>
+          </div>
+        </div>
+        <button id="backToColorsBtn" type="button" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-white/5 hover:bg-white/10 text-amber-300 border border-amber-400/30 cursor-pointer">
+          ← الرجوع إلى الألوان
+        </button>
+      </div>
+
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div class="relative flex-1 max-w-md">
+          <input id="searchInput" type="search" placeholder="ابحث برقم الكود داخل هذا اللون (مثلاً 128، 130)..." class="w-full rounded-xl bg-obsidian border border-white/15 focus:border-amber-400 focus:outline-none px-4 py-2 text-sm text-white" />
+        </div>
+
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar">
+          <button type="button" data-status="all" class="status-tab px-3.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer">الكل</button>
+          <button type="button" data-status="available" class="status-tab px-3.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer">متوفر فقط</button>
+          <button type="button" data-status="unavailable" class="status-tab px-3.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer">غير متوفر</button>
+        </div>
+      </div>
+
+      <div class="pt-2 border-t border-white/10 flex items-center gap-2 overflow-x-auto no-scrollbar" id="quickColorSwitch"></div>
+    </div>
+
+    <div class="py-3 flex items-center justify-between text-xs sm:text-sm text-gray-400">
+      <div id="resultsSummary"></div>
+      <button id="clearFiltersBtn" type="button" class="hidden text-amber-300 hover:text-amber-200 font-bold underline cursor-pointer">مسح الفلاتر</button>
+    </div>
+
+    <div id="doorsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    <div id="emptyState" class="hidden rounded-2xl bg-panel/70 border border-white/10 p-10 text-center my-6">
+      <h3 class="text-base font-bold text-white">لا توجد موديلات مطابقة في هذا اللون</h3>
+    </div>
+  </section>
+
+  <!-- ==================== التذييل ==================== -->
+  <footer class="border-t border-amber-400/15 bg-obsidian/95 py-5 mt-auto">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-400">
+      <span class="font-extrabold text-amber-300">مركز الأخوين للأبواب — AL-AKHAWAIN CENTER</span>
+      <span>جميع الحقوق محفوظة ©</span>
+    </div>
+  </footer>
+
+  <!-- ==================== نافذة PIN ==================== -->
+  <div id="pinModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="animate-modal w-full max-w-sm rounded-3xl bg-panel border border-amber-400/40 p-6 shadow-2xl">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-black text-amber-300">دخول الإدارة</h3>
+        <button id="closePinModalBtn" type="button" class="text-gray-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form id="pinForm" class="space-y-4">
+        <input id="pinInput" type="password" inputmode="numeric" placeholder="أدخل الرمز السري" class="w-full rounded-xl bg-obsidian border border-white/15 px-4 py-3 text-center text-lg font-bold text-white" />
+        <p id="pinError" class="hidden text-xs text-rose-400 font-bold text-center">الرمز السري غير صحيح.</p>
+        <button type="submit" class="w-full py-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-obsidian font-black text-sm cursor-pointer">تأكيد الدخول</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة المعاينة المكبرة ==================== -->
+  <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-4 sm:p-6 flex items-center justify-center overflow-y-auto">
+    <div class="animate-modal relative w-full max-w-4xl rounded-3xl bg-panel border border-amber-400/35 shadow-2xl overflow-hidden my-auto">
+      <button id="closeLightboxBtn" type="button" class="absolute top-4 left-4 z-20 w-10 h-10 rounded-full bg-obsidian/90 text-white border border-white/20 flex items-center justify-center cursor-pointer">✕</button>
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <div id="modalPreviewBg" class="md:col-span-7 relative min-h-[340px] sm:min-h-[460px] flex items-center justify-center overflow-hidden bg-obsidian">
+          <img id="modalImage" src="" alt="" class="w-full h-full max-h-[75vh] object-cover" />
+          <div id="modalVisualFallback" class="hidden w-full h-full flex items-center justify-center"></div>
+          <span id="modalCodeBadge" class="absolute bottom-4 right-4 px-4 py-1.5 rounded-xl bg-black/80 text-amber-300 border border-amber-400/45 text-base font-black"></span>
+        </div>
+        <div class="md:col-span-5 p-6 flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold text-amber-400">تفاصيل الموديل</span>
+              <span id="modalAvailBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold"></span>
+            </div>
+            <h2 id="modalTitle" class="text-2xl font-black text-white"></h2>
+            <div class="rounded-2xl bg-obsidian/70 border border-white/10 p-4 space-y-2 text-sm">
+              <div class="flex justify-between"><span class="text-gray-400">اللون:</span><span id="modalColor" class="font-bold text-white"></span></div>
+              <div class="flex justify-between border-t border-white/5 pt-2"><span class="text-gray-400">الكود:</span><span id="modalCodeText" class="font-bold text-amber-300"></span></div>
+              <div class="flex justify-between border-t border-white/5 pt-2"><span class="text-gray-400">التوفر:</span><span id="modalStatusText" class="font-bold"></span></div>
+            </div>
+            <p id="modalNote" class="text-sm text-gray-300"></p>
+          </div>
+          <a id="modalWhatsappBtn" href="#" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl text-sm font-black bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-center">اطلب عبر واتساب</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== نافذة التعديل (مصحّحة للتمرير على الموبايل) ==================== -->
+  <div id="editModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm p-3 sm:p-4 flex items-center justify-center overflow-y-auto">
+    <div class="animate-modal w-full max-w-md max-h-[90vh] overflow-y-auto rounded-3xl bg-panel border border-amber-400/40 p-5 sm:p-6 shadow-2xl space-y-4 my-auto">
+      <div class="flex items-center justify-between sticky top-0 bg-panel pb-2 z-10 border-b border-white/10">
+        <h3 class="text-lg font-black text-amber-300">تعديل بيانات الموديل</h3>
+        <button id="closeEditModalBtn" type="button" class="text-gray-400 hover:text-white cursor-pointer">✕</button>
+      </div>
+      <form id="editDoorForm" class="space-y-3">
+        <input type="hidden" id="editDoorId" />
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">رقم الكود</label>
+          <input id="editCodeInput" type="text" required class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">اللون</label>
+          <select id="editColorSelect" class="color-select w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-sm text-white"></select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">التوفر</label>
+          <select id="editAvailSelect" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-sm text-white">
+            <option value="true">متوفر</option>
+            <option value="false">غير متوفر</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">اسم ملف الصورة</label>
+          <input id="editImageInput" type="text" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-gray-300 mb-1">الملاحظات</label>
+          <textarea id="editNoteInput" rows="2" class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-sm text-white"></textarea>
+        </div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-obsidian font-black text-sm cursor-pointer sticky bottom-0">حفظ التعديلات</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="toastBanner" class="fixed bottom-5 left-5 z-50 hidden rounded-2xl bg-panel border border-amber-400/50 text-white px-4 py-3 text-xs sm:text-sm font-bold shadow-2xl"></div>
+
+  <script>
+    const ADMIN_PIN = '81127';
+    const PRIMARY_WHATSAPP = '9647808469600';
+    const STORAGE_KEY = 'alakhawain_doors_catalog_v8';
+
+    const COLOR_META = {
+      'الأبيض':                { swatch: '#f3f4f6', doorBg: '#eceef1', doorBorder: '#cbd5e1', desc: 'تصاميم بيضاء عصرية وكلاسيكية' },
+      'الأسود':                { swatch: '#1e1f22', doorBg: '#1c1d20', doorBorder: '#34363c', desc: 'إطلالة سوداء فخمة ومطفيّة' },
+      'الرصاصي':               { swatch: '#565b63', doorBg: '#4f545c', doorBorder: '#686e78', desc: 'درجات رمادية حديثة ومناسبة للصالات' },
+      'الجوزي الغامق':         { swatch: '#3d2c22', doorBg: '#3b2b22', doorBorder: '#574134', desc: 'نقشات خشبية غامقة ذات طابع رسمي' },
+      'الخشبي الدافئ':         { swatch: '#6d5748', doorBg: '#6b5546', doorBorder: '#876e5d', desc: 'تشطيب خشبي دافئ ومريح للعين' },
+      'الرصاصي المخضر':        { swatch: '#4b554c', doorBg: '#485249', doorBorder: '#606d61', desc: 'مزيج رمادي زيتوني مميز' },
+      'الأبيض الكريمي الخشبي': { swatch: '#dfd9cd', doorBg: '#dcd5c8', doorBorder: '#bfb7a6', desc: 'كريمي خشبي ناعم يناسب الديكورات الفاتحة' },
+      'الليموني':              { swatch: '#e5e3b8', doorBg: '#e4e2b4', doorBorder: '#c5c28d', desc: 'لون ليموني فاتح ومشرق' },
+      'ساروهان':               { swatch: '#6e4733', doorBg: '#6a4431', doorBorder: '#8b5e46', desc: 'تشطيب ساروهان خشبي دافئ بنقشات كلاسيكية' }
+    };
+
+    const COLOR_NAMES = Object.keys(COLOR_META);
+
+    const INITIAL_DOORS = [
+      { id: 'sarohan-115', code: '115', color: 'ساروهان', available: true, note: 'إطارات كلاسيكية بزوايا مقوسة للداخل', image: '115-sarohan.jpeg' },
+      { id: 'sarohan-130', code: '130', color: 'ساروهان', available: true, note: 'حشوتان كلاسيكيتان بتشطيب ساروهان', image: '130-sarohan.jpeg' },
+
+      { id: 'grey-128', code: '128', color: 'الرصاصي', available: true, note: 'خط منحني مع ثلاثة خطوط أفقية بارزة', image: '128-gray.jpeg' },
+      { id: 'grey-126', code: '126', color: 'الرصاصي', available: true, note: 'خطوط منحنية انسيابية باللون الرصاصي', image: '126-gray.jpeg' },
+      { id: 'grey-130', code: '130', color: 'الرصاصي', available: true, note: 'حشوتان كلاسيكيتان باللون الرصاصي', image: '130-gray.jpeg' },
+      { id: 'grey-118', code: '118', color: 'الرصاصي', available: true, note: 'إطارات مستطيلة متداخلة غير مكتملة', image: '118-gray.jpeg' },
+      { id: 'grey-107', code: '107', color: 'الرصاصي', available: false, note: 'منحنى جانبي مع خمس دوائر متدرجة', image: '107-gray.jpeg' },
+      { id: 'grey-115', code: '115', color: 'الرصاصي', available: true, note: 'إطارات كلاسيكية بزوايا مقوسة للداخل', image: '115-gray.jpeg' },
+
+      { id: 'creamy-128', code: '128', color: 'الأبيض الكريمي الخشبي', available: true, note: 'خط منحني مع ثلاثة خطوط أفقية', image: '128-white-teak.jpeg' },
+      { id: 'creamy-130', code: '130', color: 'الأبيض الكريمي الخشبي', available: true, note: 'حشوتان كلاسيكيتان بلون كريمي دافئ', image: '130-white-teak.jpeg' },
+      { id: 'creamy-108', code: '108', color: 'الأبيض الكريمي الخشبي', available: true, note: 'حشوة طولية يسار مع 4 حشوات يمين', image: '108-white-teak.jpeg' },
+      { id: 'creamy-107', code: '107', color: 'الأبيض الكريمي الخشبي', available: true, note: 'منحنى مع خمس دوائر باللون الكريمي', image: '107-white-teak.jpeg' },
+
+      { id: 'lemon-118', code: '118', color: 'الليموني', available: true, note: 'إطارات مستطيلة متداخلة بلون ليموني مشرق', image: '118-whait-maple.jpeg' },
+      { id: 'lemon-130', code: '130', color: 'الليموني', available: true, note: 'حشوتان كلاسيكيتان باللون الليموني', image: '130-whait-maple.jpeg' },
+
+      { id: 'greenish-128', code: '128', color: 'الرصاصي المخضر', available: true, note: 'خط منحني مع خطوط أفقية ثلاثة', image: '128-wooden-gray.jpeg' },
+      { id: 'greenish-105', code: '105', color: 'الرصاصي المخضر', available: true, note: 'شبكة معينات بارزة ومتقاطعة', image: '105-wooden-gray.jpeg' },
+      { id: 'greenish-130', code: '130', color: 'الرصاصي المخضر', available: true, note: 'حشوتان كلاسيكيتان', image: '130-wooden-gray.jpeg' },
+      { id: 'greenish-117', code: '117', color: 'الرصاصي المخضر', available: true, note: 'أربعة خطوط طولية غائرة متدرجة', image: '117-wooden-gray.jpeg' },
+      { id: 'greenish-118', code: '118', color: 'الرصاصي المخضر', available: true, note: 'إطارات مستطيلة متداخلة بلون رصاصي مخضر', image: '118-wooden-gray.jpeg' },
+      { id: 'greenish-107', code: '107', color: 'الرصاصي المخضر', available: true, note: 'منحنى مع خمس دوائر بلون رصاصي مخضر', image: '107-wooden-gray.jpeg' },
+      { id: 'greenish-108', code: '108', color: 'الرصاصي المخضر', available: true, note: 'حشوة طولية مع 4 حشوات جانبية', image: '108-wooden-gray.jpeg' },
+      { id: 'greenish-115', code: '115', color: 'الرصاصي المخضر', available: true, note: 'إطارات كلاسيكية بزوايا مقوسة', image: '115-wooden-gray.jpeg' },
+
+      { id: 'taupe-105', code: '105', color: 'الخشبي الدافئ', available: true, note: 'شبكة معينات بتشطيب خشبي دافئ', image: '105-blute.jpeg' },
+      { id: 'taupe-118', code: '118', color: 'الخشبي الدافئ', available: true, note: 'إطارات متداخلة بتشطيب خشبي دافئ', image: '118-blute.jpeg' },
+      { id: 'taupe-130', code: '130', color: 'الخشبي الدافئ', available: true, note: 'حشوتان كلاسيكيتان بتشطيب خشبي دافئ', image: '130-blute.jpeg' },
+
+      { id: 'white-117', code: '117', color: 'الأبيض', available: true, note: 'أربعة خطوط طولية غائرة باللون الأبيض', image: '117-white.jpeg' },
+      { id: 'white-118', code: '118', color: 'الأبيض', available: true, note: 'إطارات مستطيلة متداخلة باللون الأبيض', image: '118-white.jpeg' },
+      { id: 'white-130', code: '130', color: 'الأبيض', available: true, note: 'حشوتان كلاسيكيتان باللون الأبيض', image: '130-white.jpeg' },
+
+      { id: 'black-108', code: '108', color: 'الأسود', available: true, note: 'حشوة طولية مع 4 حشوات باللون الأسود', image: '108-black.jpeg' },
+      { id: 'black-130', code: '130', color: 'الأسود', available: true, note: 'حشوتان كلاسيكيتان باللون الأسود', image: '130-black.jpeg' },
+
+      { id: 'walnut-105', code: '105', color: 'الجوزي الغامق', available: true, note: 'شبكة معينات بالجوزي الغامق', image: '105-dark-walnut.jpeg' },
+      { id: 'walnut-107', code: '107', color: 'الجوزي الغامق', available: true, note: 'منحنى مع خمس دوائر بالجوزي الغامق', image: '107-dark-walnut.jpeg' },
+      { id: 'walnut-108', code: '108', color: 'الجوزي الغامق', available: true, note: 'حشوة طولية مع 4 حشوات بالجوزي الغامق', image: '108-dark-walnut.jpeg' },
+      { id: 'walnut-115', code: '115', color: 'الجوزي الغامق', available: true, note: 'إطارات كلاسيكية بالجوزي الغامق', image: '115-dark-walnut.jpeg' },
+      { id: 'walnut-130', code: '130', color: 'الجوزي الغامق', available: true, note: 'حشوتان كلاسيكيتان بالجوزي الغامق', image: '130-dark-walnut.jpeg' }
+    ];
+
+    let doors = loadDoors();
+    let selectedColor = null;
+    let activeStatus = 'all';
+    let searchQuery = '';
+    let isAdmin = false;
+
+    function buildCandidatePaths(raw) {
+      if (!raw) return [];
+      const clean = raw.trim().replace(/^\/+/, '');
+      const base = clean.replace(/\.(jpe?g|png|webp)$/i, '');
+      const exts = ['.jpeg', '.jpg', '.png', '.webp'];
+      const list = [`images/${clean}`];
+      for (const e of exts) {
+        const p = `images/${base}${e}`;
+        if (!list.includes(p)) list.push(p);
+      }
+      if (!list.includes(clean)) list.push(clean);
+      return list;
+    }
+
+    window.tryNextImage = function(img) {
+      const candidates = JSON.parse(img.dataset.candidates || '[]');
+      const idx = Number(img.dataset.idx || 0) + 1;
+      if (idx < candidates.length) {
+        img.dataset.idx = idx;
+        img.src = candidates[idx];
+      } else {
+        img.classList.add('hidden');
+        if (img.nextElementSibling) img.nextElementSibling.classList.remove('hidden');
+      }
+    };
+
+    window.tryNextLogo = function(img) {
+      const candidates = ['logo.jpeg', 'logo.jpg', 'logo.png', 'images/logo.jpeg', 'images/logo.jpg', 'images/logo.png'];
+      const idx = Number(img.dataset.idx || 0) + 1;
+      if (idx < candidates.length) {
+        img.dataset.idx = idx;
+        img.src = candidates[idx];
+      } else {
+        img.classList.add('hidden');
+        document.getElementById('logoFallbackSvg').classList.remove('hidden');
+      }
+    };
+
+    function loadDoors() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (Array.isArray(parsed) && parsed.length) return parsed;
+        }
+      } catch (_) {}
+      return structuredClone(INITIAL_DOORS);
+    }
+
+    function saveDoors() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(doors));
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toastBanner');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function buildDoorFallbackSVG(door, isModal = false) {
+      const meta = COLOR_META[door.color] || COLOR_META['الرصاصي'];
+      const sizeClass = isModal ? 'w-72 h-[420px]' : 'w-44 h-72';
+      return `<svg viewBox="0 0 200 360" class="${sizeClass} drop-shadow-2xl">
+        <rect x="20" y="14" width="160" height="334" rx="6" fill="${meta.doorBorder}" opacity="0.45"/>
+        <rect x="30" y="24" width="140" height="324" rx="4" fill="${meta.doorBg}" stroke="${meta.doorBorder}" stroke-width="3"/>
+        <rect x="52" y="62" width="96" height="148" rx="3" fill="none" stroke="${meta.doorBorder}" stroke-width="3"/>
+        <rect x="52" y="226" width="96" height="94" rx="3" fill="none" stroke="${meta.doorBorder}" stroke-width="3"/>
+      </svg>`;
+    }
+
+    function populateColorSelects() {
+      const options = COLOR_NAMES.map(col => `<option value="${col}">${col}</option>`).join('');
+      document.querySelectorAll('.color-select').forEach(sel => { sel.innerHTML = options; });
+    }
+
+    function openColorPage(color) {
+      selectedColor = color;
+      activeStatus = 'all';
+      searchQuery = '';
+      document.getElementById('searchInput').value = '';
+      const targetHash = `#color=${encodeURIComponent(color)}`;
+      if (location.hash !== targetHash) {
+        history.pushState({ color }, '', targetHash);
+      }
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function backToColorHub() {
+      if (location.hash.startsWith('#color=')) {
+        history.back();
+        return;
+      }
+      selectedColor = null;
+      activeStatus = 'all';
+      searchQuery = '';
+      history.replaceState(null, '', location.pathname + location.search);
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    window.addEventListener('popstate', () => {
+      const hashMatch = location.hash.match(/^#color=(.+)$/);
+      if (hashMatch) {
+        const decoded = decodeURIComponent(hashMatch[1]);
+        selectedColor = COLOR_META[decoded] ? decoded : null;
+      } else {
+        selectedColor = null;
+      }
+      activeStatus = 'all';
+      searchQuery = '';
+      const searchEl = document.getElementById('searchInput');
+      if (searchEl) searchEl.value = '';
+      render();
+    });
+
+    function renderColorHub() {
+      const totalAvail = doors.filter(d => d.available).length;
+      document.getElementById('hubTotals').innerHTML = `إجمالي النقشات: <strong class="text-white">${doors.length}</strong> — <span class="text-emerald-400 font-bold">${totalAvail} متوفر</span>`;
+
+      document.getElementById('colorHubGrid').innerHTML = COLOR_NAMES.map(color => {
+        const meta = COLOR_META[color];
+        const items = doors.filter(d => d.color === color);
+        const avail = items.filter(d => d.available).length;
+        const sample = items[0];
+        const candidates = sample ? buildCandidatePaths(sample.image) : [];
+
+        return `
+          <button type="button" onclick="openColorPage('${color}')" class="color-hub-card rounded-2xl overflow-hidden text-right flex flex-col cursor-pointer group">
+            <div class="relative h-48 w-full bg-obsidian/90 overflow-hidden flex items-center justify-center">
+              ${sample ? `
+                <img src="${candidates[0] || ''}" data-candidates='${JSON.stringify(candidates)}' data-idx="0" alt="${color}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" loading="lazy" onerror="tryNextImage(this)" />
+                <div class="hidden w-full h-full flex items-center justify-center">${buildDoorFallbackSVG(sample)}</div>
+              ` : ''}
+              <span class="absolute top-3 right-3 w-5 h-5 rounded-full border-2 border-white/70 shadow" style="background:${meta.swatch}"></span>
+              <span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-lg bg-black/80 text-amber-300 border border-amber-400/35 text-xs font-black">${items.length} نقشة</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-2">
+              <div>
+                <h3 class="text-lg font-black text-white group-hover:text-amber-300 transition">${color}</h3>
+                <p class="text-xs text-gray-400 mt-0.5">${meta.desc}</p>
+              </div>
+              <div class="flex items-center justify-between text-xs pt-2 border-t border-white/10">
+                <span class="text-emerald-400 font-bold">${avail} متوفر</span>
+                <span class="text-amber-300 font-extrabold">فتح الصفحة ←</span>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderQuickColorSwitch() {
+      document.getElementById('quickColorSwitch').innerHTML = COLOR_NAMES.map(color => {
+        const meta = COLOR_META[color];
+        const active = color === selectedColor;
+        return `
+          <button type="button" onclick="openColorPage('${color}')" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border shrink-0 cursor-pointer ${
+            active ? 'bg-amber-400 text-obsidian border-amber-300' : 'bg-obsidian/80 text-gray-300 border-white/10 hover:border-amber-400/40'
+          }">
+            <span class="w-3 h-3 rounded-full border border-white/30" style="background:${meta.swatch}"></span>
+            <span>${color}</span>
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderStatusTabs() {
+      document.querySelectorAll('.status-tab').forEach(btn => {
+        const active = btn.dataset.status === activeStatus;
+        btn.className = `status-tab px-3.5 py-1.5 rounded-xl text-xs font-bold border cursor-pointer ${active ? 'bg-amber-400 text-obsidian border-amber-300' : 'bg-obsidian/80 text-gray-300 border-white/10'}`;
+      });
+    }
+
+    function getFilteredDoors() {
+      const q = searchQuery.trim().toLowerCase();
+      return doors.filter(d => {
+        if (selectedColor && d.color !== selectedColor) return false;
+        if (activeStatus === 'available' && !d.available) return false;
+        if (activeStatus === 'unavailable' && d.available) return false;
+        if (q && !`${d.code} ${d.note || ''}`.toLowerCase().includes(q)) return false;
+        return true;
+      });
+    }
+
+    function renderColorPage() {
+      const meta = COLOR_META[selectedColor] || COLOR_META['الرصاصي'];
+      document.getElementById('selectedColorSwatch').style.background = meta.swatch;
+      document.getElementById('selectedColorTitle').textContent = `أبواب اللون ${selectedColor}`;
+      document.getElementById('selectedColorSub').textContent = meta.desc;
+      renderQuickColorSwitch();
+      renderStatusTabs();
+
+      const filtered = getFilteredDoors();
+      const grid = document.getElementById('doorsGrid');
+      const empty = document.getElementById('emptyState');
+      const summary = document.getElementById('resultsSummary');
+      const clearBtn = document.getElementById('clearFiltersBtn');
+
+      summary.innerHTML = `عرض <strong class="text-white">${filtered.length}</strong> موديل — <span class="text-emerald-400 font-bold">${filtered.filter(d => d.available).length} متوفر</span>`;
+      clearBtn.classList.toggle('hidden', activeStatus === 'all' && !searchQuery.trim());
+
+      if (!filtered.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = filtered.map(door => {
+        const candidates = buildCandidatePaths(door.image);
+        const waUrl = `https://wa.me/${PRIMARY_WHATSAPP}?text=${encodeURIComponent(`مرحباً مركز الأخوين للأبواب، أود الاستفسار عن الباب كود ${door.code} بلون ${door.color}.`)}`;
+        const badge = door.available
+          ? `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">متوفر</span>`
+          : `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-[11px] font-extrabold bg-rose-500/20 text-rose-300 border border-rose-400/40">غير متوفر</span>`;
+
+        const adminControls = isAdmin ? `
+          <div class="pt-2 border-t border-white/10 flex gap-1.5">
+            <button type="button" onclick="toggleAvailability('${door.id}')" class="flex-1 py-1.5 rounded-lg text-[11px] font-extrabold bg-white/5 text-amber-200 cursor-pointer">تبديل</button>
+            <button type="button" onclick="openEditModal('${door.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-amber-400/20 text-amber-300 cursor-pointer">تعديل</button>
+            <button type="button" onclick="deleteDoor('${door.id}')" class="px-2.5 py-1.5 rounded-lg text-[11px] font-bold bg-rose-500/15 text-rose-300 cursor-pointer">حذف</button>
+          </div>` : '';
+
+        return `
+          <article class="door-card rounded-2xl overflow-hidden flex flex-col">
+            <div class="door-image-wrapper relative h-64 bg-obsidian/90 flex items-center justify-center overflow-hidden cursor-pointer" onclick="openLightbox('${door.id}')">
+              <img src="${candidates[0] || ''}" data-candidates='${JSON.stringify(candidates)}' data-idx="0" alt="كود ${door.code}" class="w-full h-full object-cover" loading="lazy" onerror="tryNextImage(this)" />
+              <div class="hidden w-full h-full flex items-center justify-center">${buildDoorFallbackSVG(door)}</div>
+              <div class="absolute top-3 right-3">${badge}</div>
+              <span class="absolute bottom-3 right-3 px-3 py-1 rounded-lg bg-black/80 text-amber-300 border border-amber-400/40 text-xs font-black">كود ${door.code}</span>
+            </div>
+            <div class="p-4 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <h3 class="text-base font-black text-white">كود ${door.code}</h3>
+                <p class="text-xs font-bold text-amber-300/90">${door.color}</p>
+                <p class="text-xs text-gray-400 mt-1 line-clamp-2">${door.note || ''}</p>
+              </div>
+              <div class="space-y-2">
+                <div class="flex gap-2">
+                  <button type="button" onclick="openLightbox('${door.id}')" class="flex-1 py-2 rounded-xl text-xs font-bold bg-white/5 text-gray-200 border border-white/10 cursor-pointer">معاينة</button>
+                  <a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2 rounded-xl text-xs font-black bg-emerald-500 text-slate-950 text-center">واتساب</a>
+                </div>
+                ${adminControls}
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+    }
+
+    function renderAdminUI() {
+      document.getElementById('adminPanel').classList.toggle('hidden', !isAdmin);
+      document.getElementById('adminStatusPill').classList.toggle('hidden', !isAdmin);
+      document.getElementById('adminLockBtnText').textContent = isAdmin ? 'خروج الإدارة' : 'دخول الإدارة';
+    }
+
+    function render() {
+      const inColorPage = Boolean(selectedColor);
+      document.getElementById('colorHubSection').classList.toggle('hidden', inColorPage);
+      document.getElementById('colorPageSection').classList.toggle('hidden', !inColorPage);
+      document.getElementById('homeColorsBtn').classList.toggle('hidden', !inColorPage);
+
+      if (inColorPage) renderColorPage();
+      else renderColorHub();
+      renderAdminUI();
+    }
+
+    window.openColorPage = openColorPage;
+    window.toggleAvailability = id => { const d = doors.find(x => x.id === id); if (!d) return; d.available = !d.available; saveDoors(); render(); showToast('تم التحديث'); };
+    window.deleteDoor = id => { if (!confirm('حذف الموديل؟')) return; doors = doors.filter(x => x.id !== id); saveDoors(); render(); };
+    window.openEditModal = id => {
+      const d = doors.find(x => x.id === id); if (!d) return;
+      editDoorId.value = d.id; editCodeInput.value = d.code; editColorSelect.value = d.color;
+      editAvailSelect.value = String(d.available); editImageInput.value = d.image || ''; editNoteInput.value = d.note || '';
+      editModal.classList.remove('hidden');
+    };
+
+    window.openLightbox = id => {
+      const d = doors.find(x => x.id === id); if (!d) return;
+      const candidates = buildCandidatePaths(d.image);
+      const img = document.getElementById('modalImage');
+      const fallback = document.getElementById('modalVisualFallback');
+      img.classList.remove('hidden'); fallback.classList.add('hidden');
+      img.dataset.candidates = JSON.stringify(candidates); img.dataset.idx = '0';
+      img.src = candidates[0] || '';
+      img.onerror = () => tryNextImage(img);
+
+      modalCodeBadge.textContent = `كود ${d.code}`;
+      modalTitle.textContent = `باب كود ${d.code}`;
+      modalColor.textContent = d.color;
+      modalCodeText.textContent = d.code;
+      modalNote.textContent = d.note || '—';
+      modalStatusText.textContent = d.available ? 'متوفر' : 'غير متوفر';
+      modalStatusText.className = `font-bold ${d.available ? 'text-emerald-400' : 'text-rose-400'}`;
+      modalAvailBadge.textContent = d.available ? 'متوفر' : 'غير متوفر';
+      modalAvailBadge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold ${d.available ? 'bg-emerald-500/20 text-emerald-300' : 'bg-rose-500/20 text-rose-300'}`;
+      modalWhatsappBtn.href = `https://wa.me/${PRIMARY_WHATSAPP}?text=${encodeURIComponent(`مرحباً مركز الأخوين للأبواب، أود طلب الباب كود ${d.code} بلون ${d.color}.`)}`;
+      lightboxModal.classList.remove('hidden');
+    };
+
+    document.getElementById('homeColorsBtn').addEventListener('click', backToColorHub);
+    document.getElementById('backToColorsBtn').addEventListener('click', backToColorHub);
+
+    searchInput.addEventListener('input', e => { searchQuery = e.target.value; renderColorPage(); });
+    document.querySelectorAll('.status-tab').forEach(btn => btn.addEventListener('click', () => { activeStatus = btn.dataset.status; renderColorPage(); }));
+    clearFiltersBtn.addEventListener('click', () => { activeStatus = 'all'; searchQuery = ''; searchInput.value = ''; renderColorPage(); });
+
+    adminLockBtn.addEventListener('click', () => {
+      if (isAdmin) { isAdmin = false; render(); }
+      else { pinError.classList.add('hidden'); pinInput.value = ''; pinModal.classList.remove('hidden'); pinInput.focus(); }
+    });
+    closePinModalBtn.addEventListener('click', () => pinModal.classList.add('hidden'));
+    pinForm.addEventListener('submit', e => {
+      e.preventDefault();
+      if (pinInput.value.trim() === ADMIN_PIN) { isAdmin = true; pinModal.classList.add('hidden'); render(); showToast('تم تفعيل الإدارة'); }
+      else pinError.classList.remove('hidden');
+    });
+
+    addDoorForm.addEventListener('submit', e => {
+      e.preventDefault();
+      doors.unshift({ id: `custom-${Date.now()}`, code: newCodeInput.value.trim(), color: newColorSelect.value, available: newAvailSelect.value === 'true', image: newImageInput.value.trim(), note: newNoteInput.value.trim() });
+      saveDoors(); e.target.reset(); render(); showToast('تمت الإضافة');
+    });
+
+    editDoorForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const d = doors.find(x => x.id === editDoorId.value); if (!d) return;
+      d.code = editCodeInput.value.trim(); d.color = editColorSelect.value; d.available = editAvailSelect.value === 'true';
+      d.image = editImageInput.value.trim(); d.note = editNoteInput.value.trim();
+      saveDoors(); editModal.classList.add('hidden'); render(); showToast('تم الحفظ');
+    });
+
+    closeEditModalBtn.addEventListener('click', () => editModal.classList.add('hidden'));
+    closeLightboxBtn.addEventListener('click', () => lightboxModal.classList.add('hidden'));
+
+    exportJsonBtn.addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(doors, null, 2)], { type: 'application/json' }));
+      a.download = 'data.json'; a.click();
+    });
+    copyJsonBtn.addEventListener('click', async () => { await navigator.clipboard.writeText(JSON.stringify(doors, null, 2)); showToast('تم النسخ'); });
+    resetDataBtn.addEventListener('click', () => { if (!confirm('استعادة الافتراضي؟')) return; localStorage.removeItem(STORAGE_KEY); doors = structuredClone(INITIAL_DOORS); render(); });
+
+    async function initCatalog() {
+      populateColorSelects();
+      const hashMatch = location.hash.match(/^#color=(.+)$/);
+      if (hashMatch) {
+        const decoded = decodeURIComponent(hashMatch[1]);
+        if (COLOR_META[decoded]) selectedColor = decoded;
+      }
+
+      // 1. اعرض البيانات الحالية فوراً حتى لا تتأخر الصفحة
+      render();
+
+      // 2. حاول قراءة أحدث نسخة من data.json على GitHub
+      try {
+        const res = await fetch(`./data.json?v=${Date.now()}`, { cache: 'no-store' });
+        if (res.ok) {
+          const remoteData = await res.json();
+          if (Array.isArray(remoteData) && remoteData.length) {
+            doors = remoteData;
+            saveDoors();
+            render();
+          }
+        }
+      } catch (_) {
+        // إذا ما انوجد الملف أو انقطع النت، تبقى على البيانات المحلية تلقائياً
+      }
+    }
+
+    initCatalog();
+  </script>
+</body>
+</html>
