@@ -1,0 +1,290 @@
+[
+  {
+    "id": "dark-olk-130",
+    "code": "130",
+    "color": "بني غامق",
+    "available": true,
+    "note": "حشوتان مستطيلتان كلاسيكيتان بتشطيب بني غامق",
+    "image": "130-dark-olk.jpeg"
+  },
+  {
+    "id": "sarohan-115",
+    "code": "115",
+    "color": "ساروهان",
+    "available": true,
+    "note": "إطارات كلاسيكية بزوايا مقوسة للداخل",
+    "image": "115-sarohan.jpeg"
+  },
+  {
+    "id": "sarohan-130",
+    "code": "130",
+    "color": "ساروهان",
+    "available": true,
+    "note": "حشوتان كلاسيكيتان بتشطيب ساروهان",
+    "image": "130-sarohan.jpeg"
+  },
+  {
+    "id": "grey-128",
+    "code": "128",
+    "color": "الرصاصي",
+    "available": true,
+    "note": "خط منحني مع ثلاثة خطوط أفقية بارزة",
+    "image": "128-gray.jpeg"
+  },
+  {
+    "id": "grey-126",
+    "code": "126",
+    "color": "الرصاصي",
+    "available": true,
+    "note": "خطوط منحنية انسيابية باللون الرصاصي",
+    "image": "126-gray.jpeg"
+  },
+  {
+    "id": "grey-130",
+    "code": "130",
+    "color": "الرصاصي",
+    "available": true,
+    "note": "حشوتان كلاسيكيتان باللون الرصاصي",
+    "image": "130-gray.jpeg"
+  },
+  {
+    "id": "grey-118",
+    "code": "118",
+    "color": "الرصاصي",
+    "available": true,
+    "note": "إطارات مستطيلة متداخلة غير مكتملة",
+    "image": "118-gray.jpeg"
+  },
+  {
+    "id": "grey-107",
+    "code": "107",
+    "color": "الرصاصي",
+    "available": true,
+    "note": "منحنى جانبي مع خمس دوائر متدرجة",
+    "image": "107-gray.jpeg"
+  },
+  {
+    "id": "grey-115",
+    "code": "115",
+    "color": "الرصاصي",
+    "available": true,
+    "note": "إطارات كلاسيكية بزوايا مقوسة للداخل",
+    "image": "115-gray.jpeg"
+  },
+  {
+    "id": "creamy-128",
+    "code": "128",
+    "color": "الأبيض الكريمي الخشبي",
+    "available": true,
+    "note": "خط منحني مع ثلاثة خطوط أفقية",
+    "image": "128-white-teak.jpeg"
+  },
+  {
+    "id": "creamy-130",
+    "code": "130",
+    "color": "الأبيض الكريمي الخشبي",
+    "available": true,
+    "note": "حشوتان كلاسيكيتان بلون كريمي دافئ",
+    "image": "130-white-teak.jpeg"
+  },
+  {
+    "id": "creamy-108",
+    "code": "108",
+    "color": "الأبيض الكريمي الخشبي",
+    "available": true,
+    "note": "حشوة طولية يسار مع 4 حشوات يمين",
+    "image": "108-white-teak.jpeg"
+  },
+  {
+    "id": "creamy-107",
+    "code": "107",
+    "color": "الأبيض الكريمي الخشبي",
+    "available": true,
+    "note": "منحنى مع خمس دوائر باللون الكريمي",
+    "image": "107-white-teak.jpeg"
+  },
+  {
+    "id": "lemon-118",
+    "code": "118",
+    "color": "الليموني",
+    "available": true,
+    "note": "إطارات مستطيلة متداخلة بلون ليموني مشرق",
+    "image": "118-whait-maple.jpeg"
+  },
+  {
+    "id": "lemon-130",
+    "code": "130",
+    "color": "الليموني",
+    "available": true,
+    "note": "حشوتان كلاسيكيتان باللون الليموني",
+    "image": "130-whait-maple.jpeg"
+  },
+  {
+    "id": "greenish-128",
+    "code": "128",
+    "color": "الرصاصي المخضر",
+    "available": true,
+    "note": "خط منحني مع خطوط أفقية ثلاثة",
+    "image": "128-wooden-gray.jpeg"
+  },
+  {
+    "id": "greenish-105",
+    "code": "105",
+    "color": "الرصاصي المخضر",
+    "available": true,
+    "note": "شبكة معينات بارزة ومتقاطعة",
+    "image": "105-wooden-gray.jpeg"
+  },
+  {
+    "id": "greenish-130",
+    "code": "130",
+    "color": "الرصاصي المخضر",
+    "available": true,
+    "note": "حشوتان كلاسيكيتان",
+    "image": "130-wooden-gray.jpeg"
+  },
+  {
+    "id": "greenish-117",
+    "code": "117",
+    "color": "الرصاصي المخضر",
+    "available": true,
+    "note": "أربعة خطوط طولية غائرة متدرجة",
+    "image": "117-wooden-gray.jpeg"
+  },
+  {
+    "id": "greenish-118",
+    "code": "118",
+    "color": "الرصاصي المخضر",
+    "available": true,
+    "note": "إطارات مستطيلة متداخلة بلون رصاصي مخضر",
+    "image": "118-wooden-gray.jpeg"
+  },
+  {
+    "id": "greenish-107",
+    "code": "107",
+    "color": "الرصاصي المخضر",
+    "available": true,
+    "note": "منحنى مع خمس دوائر بلون رصاصي مخضر",
+    "image": "107-wooden-gray.jpeg"
+  },
+  {
+    "id": "greenish-108",
+    "code": "108",
+    "color": "الرصاصي المخضر",
+    "available": true,
+    "note": "حشوة طولية مع 4 حشوات جانبية",
+    "image": "108-wooden-gray.jpeg"
+  },
+  {
+    "id": "greenish-115",
+    "code": "115",
+    "color": "الرصاصي المخضر",
+    "available": true,
+    "note": "إطارات كلاسيكية بزوايا مقوسة",
+    "image": "115-wooden-gray.jpeg"
+  },
+  {
+    "id": "taupe-105",
+    "code": "105",
+    "color": "الخشبي الدافئ",
+    "available": true,
+    "note": "شبكة معينات بتشطيب خشبي دافئ",
+    "image": "105-blute.jpeg"
+  },
+  {
+    "id": "taupe-118",
+    "code": "118",
+    "color": "الخشبي الدافئ",
+    "available": true,
+    "note": "إطارات متداخلة بتشطيب خشبي دافئ",
+    "image": "118-blute.jpeg"
+  },
+  {
+    "id": "taupe-130",
+    "code": "130",
+    "color": "الخشبي الدافئ",
+    "available": true,
+    "note": "حشوتان كلاسيكيتان بتشطيب خشبي دافئ",
+    "image": "130-blute.jpeg"
+  },
+  {
+    "id": "white-117",
+    "code": "117",
+    "color": "الأبيض",
+    "available": true,
+    "note": "أربعة خطوط طولية غائرة باللون الأبيض",
+    "image": "117-white.jpeg"
+  },
+  {
+    "id": "white-118",
+    "code": "118",
+    "color": "الأبيض",
+    "available": true,
+    "note": "إطارات مستطيلة متداخلة باللون الأبيض",
+    "image": "118-white.jpeg"
+  },
+  {
+    "id": "white-130",
+    "code": "130",
+    "color": "الأبيض",
+    "available": true,
+    "note": "حشوتان كلاسيكيتان باللون الأبيض",
+    "image": "130-white.jpeg"
+  },
+  {
+    "id": "black-108",
+    "code": "108",
+    "color": "الأسود",
+    "available": true,
+    "note": "حشوة طولية مع 4 حشوات باللون الأسود",
+    "image": "108-black.jpeg"
+  },
+  {
+    "id": "black-130",
+    "code": "130",
+    "color": "الأسود",
+    "available": true,
+    "note": "حشوتان كلاسيكيتان باللون الأسود",
+    "image": "130-black.jpeg"
+  },
+  {
+    "id": "walnut-105",
+    "code": "105",
+    "color": "الجوزي الغامق",
+    "available": true,
+    "note": "شبكة معينات بالجوزي الغامق",
+    "image": "105-dark-walnut.jpeg"
+  },
+  {
+    "id": "walnut-107",
+    "code": "107",
+    "color": "الجوزي الغامق",
+    "available": true,
+    "note": "منحنى مع خمس دوائر بالجوزي الغامق",
+    "image": "107-dark-walnut.jpeg"
+  },
+  {
+    "id": "walnut-108",
+    "code": "108",
+    "color": "الجوزي الغامق",
+    "available": true,
+    "note": "حشوة طولية مع 4 حشوات بالجوزي الغامق",
+    "image": "108-dark-walnut.jpeg"
+  },
+  {
+    "id": "walnut-115",
+    "code": "115",
+    "color": "الجوزي الغامق",
+    "available": true,
+    "note": "إطارات كلاسيكية بالجوزي الغامق",
+    "image": "115-dark-walnut.jpeg"
+  },
+  {
+    "id": "walnut-130",
+    "code": "130",
+    "color": "الجوزي الغامق",
+    "available": true,
+    "note": "حشوتان كلاسيكيتان بالجوزي الغامق",
+    "image": "130-dark-walnut.jpeg"
+  }
+]
